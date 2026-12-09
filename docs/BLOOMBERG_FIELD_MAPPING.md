@@ -1,12 +1,13 @@
 # Bloomberg Field Mapping
 
 ## Access mode
+
 APPROVED_SAMPLE
 
 Source: data/sample/bloomberg_reference_sample.json
-Reference: MarketPulse TD08–TD12 Handbook, TD09.
+Reference: labs/10_BLOOMBERG_INSTRUCTOR_REFERENCE.md
+(not available in the current repository; see MarketPulse TD08–TD12 Handbook, TD09).
 Live connectivity: not demonstrated.
-
 
 ## Market instruments
 
@@ -39,3 +40,13 @@ The source fields are teaching wrapper keys, not Bloomberg LIVE field mnemonics.
 All seven canonical fields are available in the approved sample. This mapping will be implemented in TD10 inside `src/providers/bloomberg_provider.py`. It does not demonstrate live Bloomberg connectivity.
 
 ## TD10 handoff
+
+- Access mode: APPROVED_SAMPLE.
+- Instrument identifier: AAPL US Equity.
+- Benchmark identifier: SPX Index.
+- Date representation: YYYY-MM-DD string.
+- Input structure: JSON file containing series and observations.
+- Missing fields: All seven canonical fields are available in the approved sample.
+- Special normalization notes: Preserve AAPL and SP500 as canonical tickers. Convert open, high, low and close to float, and volume to int. Preserve the benchmark volume values. Source fields are teaching wrapper keys, not Bloomberg LIVE field mnemonics.
+- Expected canonical reference (APPROVED_SAMPLE only):
+  data/sample/bloomberg_reference_expected.json
