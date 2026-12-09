@@ -7,7 +7,18 @@ Source: data/sample/bloomberg_reference_sample.json
 Reference: MarketPulse TD08–TD12 Handbook, TD09.
 Live connectivity: not demonstrated.
 
+
 ## Market instruments
+
+| Role | Canonical ticker | Bloomberg identifier |
+|---|---|---|
+| Instrument | AAPL | AAPL US Equity |
+| Benchmark | SP500 | SPX Index |
+
+`AAPL` and `SP500` are MarketPulse's internal canonical tickers.
+In the approved sample, `AAPL US Equity` and `SPX Index` are the provider identifiers.
+In TD10, the Bloomberg provider will use each series' `canonical_ticker` as the
+`ticker` in every row passed to `analytics.py`.
 
 ## Field mapping
 
