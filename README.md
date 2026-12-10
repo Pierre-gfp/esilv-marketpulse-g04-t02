@@ -260,6 +260,44 @@ docs/10_BLOOMBERG_INSTRUCTOR_REFERENCE.md
 
 ## Student Git workflow
 
+## Final release — TD12
+
+MarketPulse can be installed and launched using the following commands from the repository root.
+
+### Installation
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Terminal application
+
+```bash
+python src/main.py
+```
+
+### Dash dashboard
+
+```bash
+python src/dashboard.py
+```
+
+Open the dashboard using the local address displayed by Dash (or the forwarded port in GitHub Codespaces).
+
+### Bloomberg access mode
+
+The final MarketPulse application uses:
+
+**Bloomberg stage - APPROVED_SAMPLE**
+
+Market data comes from the instructor-approved teaching sample, not from a live Bloomberg connection.
+
+The terminal and dashboard share the financial results produced by `build_market_snapshot()`.
+
+### Final validation
+
+The terminal application and Dash dashboard were successfully tested in a clean Python environment during TD12.
+
 The collaboration model is:
 
 ```text
