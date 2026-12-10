@@ -45,6 +45,8 @@ def calculate_relative_performance(instrument_return, benchmark_return):
 def calculate_max_drawdown(prices):
     if not prices:
         raise ValueError("Price series cannot be empty")
+    if any(row["close"] <= 0 for row in prices):
+        raise ValueError("Close prices must be strictly positive")
 
     peak = prices[0]["close"]
     max_drawdown = 0.0
