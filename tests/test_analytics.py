@@ -40,3 +40,15 @@ def test_max_drawdown_from_120_to_90_is_minus_25_percent():
 def test_max_drawdown_empty_series():
     with pytest.raises(ValueError):
         calculate_max_drawdown([])
+
+
+def test_max_drawdown_zero_initial_price():
+    prices = [{"close": 0}, {"close": 100}]
+    with pytest.raises(ValueError):
+        calculate_max_drawdown(prices)
+
+
+def test_max_drawdown_non_positive_later_price():
+    prices = [{"close": 100}, {"close": -5}]
+    with pytest.raises(ValueError):
+        calculate_max_drawdown(prices)
