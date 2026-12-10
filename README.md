@@ -345,6 +345,23 @@ Canonical instructor repository:
 tawounfouet/esilv-marketpulse
 ```
 
+## Continuous integration and releases
+
+Two GitHub Actions workflows automate quality checks and versioning.
+
+- **Lint**: Ruff checks the code rules (`ruff check .`) and the formatting (`ruff format --check .`).
+- **Tests**: pytest runs the unit tests (`pytest -q`) once the lint job has passed.
+- **`ci.yml`** runs both jobs on every pull request. They must be green before merging into `main`.
+- **`release.yml`** runs after each merge into `main`: it runs the CI again, computes the next version and creates the Git tag.
+
+The version follows the Conventional Commits merged since the last tag:
+
+| Commit type | Version change |
+|---|---|
+| `feat:` | MINOR (for example `v0.1.0` to `v0.2.0`) |
+| `fix:` | PATCH (for example `v0.2.0` to `v0.2.1`) |
+| `docs:`, `ci:` | No new release if there is no other eligible change since the last tag |
+
 ## 18-hour learning path
 
 The 12 TDs are organized into four pedagogical waves:
