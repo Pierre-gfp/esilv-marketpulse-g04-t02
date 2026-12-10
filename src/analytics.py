@@ -40,3 +40,18 @@ def calculate_base_100(prices):
 
 def calculate_relative_performance(instrument_return, benchmark_return):
     return instrument_return - benchmark_return
+
+
+def calculate_max_drawdown(prices):
+    if not prices:
+        raise ValueError("Price series cannot be empty")
+
+    peak = prices[0]["close"]
+    max_drawdown = 0.0
+
+    for row in prices:
+        peak = max(peak, row["close"])
+        drawdown = (row["close"] / peak - 1) * 100
+        max_drawdown = min(max_drawdown, drawdown)
+
+    return max_drawdown

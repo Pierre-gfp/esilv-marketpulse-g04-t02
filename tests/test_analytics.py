@@ -1,6 +1,11 @@
 import pytest
 
-from analytics import align_series, calculate_base_100, calculate_period_return
+from analytics import (
+    align_series,
+    calculate_base_100,
+    calculate_max_drawdown,
+    calculate_period_return,
+)
 
 
 def test_align_series_keeps_common_dates_in_order():
@@ -25,3 +30,13 @@ def test_base_100_with_one_price_starts_at_100():
 def test_period_return_with_zero_starting_price_raises():
     with pytest.raises(ZeroDivisionError):
         calculate_period_return([{"close": 0}, {"close": 100}])
+
+
+def test_max_drawdown_from_120_to_90_is_minus_25_percent():
+    prices = [{"close": 100}, {"close": 120}, {"close": 90}, {"close": 110}]
+    assert calculate_max_drawdown(prices) == pytest.approx(-25.0)
+
+
+def test_max_drawdown_empty_series():
+    with pytest.raises(ValueError):
+        calculate_max_drawdown([])
