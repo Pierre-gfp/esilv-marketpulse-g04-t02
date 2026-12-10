@@ -1,22 +1,17 @@
-from pathlib import Path
 import csv
 import json
+from pathlib import Path
+
 from analytics import (
     align_series,
-    calculate_period_return,
     calculate_base_100,
+    calculate_period_return,
     calculate_relative_performance,
 )
-from providers.yahoo_provider import (
-    YAHOO_SYMBOLS,
-    fetch_yahoo_prices,
-)
-
 from providers.bloomberg_provider import (
     fetch_bloomberg_prices,
     provider_label,
 )
-
 
 DATA_DIR = Path("data/sample")
 
@@ -46,15 +41,18 @@ def load_prices():
 def filter_prices(prices, ticker):
     return [row for row in prices if row["ticker"] == ticker]
 
+
 def get_first_close(prices):
     if not prices:
         return 0.0
     return float(prices[0]["close"])
 
+
 def get_last_close(prices):
     if not prices:
         return 0.0
     return float(prices[-1]["close"])
+
 
 def display_market_summary(asset, prices, show_currency=True):
 
@@ -79,6 +77,7 @@ def normalize_price_row(row):
         "close": float(row["close"]),
         "volume": int(row["volume"]),
     }
+
 
 def build_market_snapshot():
     instruments = load_instruments()
@@ -120,7 +119,6 @@ def build_market_snapshot():
         "instrument_base_100": instrument_base_100,
         "benchmark_base_100": benchmark_base_100,
     }
-
 
 
 def main():

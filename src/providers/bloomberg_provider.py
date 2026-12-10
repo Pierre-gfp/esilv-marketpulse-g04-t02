@@ -22,6 +22,7 @@ def find_reference_series(payload, provider_identifier):
             return series
     raise ValueError(f"Approved Bloomberg-stage series not found: {provider_identifier}")
 
+
 def normalize_reference_series(series):
     return [
         {
@@ -35,30 +36,32 @@ def normalize_reference_series(series):
         }
         for obs in series["observations"]
     ]
+
+
 def fetch_raw_bloomberg_history(identifier, start_date, end_date):
     raise NotImplementedError
 
 
 def normalize_bloomberg_history(raw_data, canonical_ticker):
     raise NotImplementedError
+
+
 def fetch_bloomberg_prices(canonical_ticker):
     identifier = BLOOMBERG_IDENTIFIERS[canonical_ticker]
 
     if ACCESS_MODE == "APPROVED_SAMPLE":
-        series = find_reference_series(
-            load_bloomberg_reference_sample(), identifier
-        )
+        series = find_reference_series(load_bloomberg_reference_sample(), identifier)
 
         if series["canonical_ticker"] != canonical_ticker:
             raise ValueError(f"Sample ticker mismatch for {identifier}")
 
         return normalize_reference_series(series)
 
-    raw_data = fetch_raw_bloomberg_history(
-        identifier, start_date=..., end_date=...
-    )
+    raw_data = fetch_raw_bloomberg_history(identifier, start_date=..., end_date=...)
 
     return normalize_bloomberg_history(raw_data, canonical_ticker)
+
+
 def provider_label():
     if ACCESS_MODE == "LIVE":
         return "Bloomberg - LIVE"

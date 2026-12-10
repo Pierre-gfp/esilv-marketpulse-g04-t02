@@ -1,7 +1,6 @@
-from pathlib import Path
 import csv
 import json
-
+from pathlib import Path
 
 DATA_DIR = Path("data/sample")
 
@@ -25,6 +24,7 @@ def load_prices():
 def filter_prices(prices, ticker):
     return [row for row in prices if row["ticker"] == ticker]
 
+
 def get_first_close(prices):
     if not prices:
         return 0.0
@@ -36,6 +36,7 @@ def get_last_close(prices):
         return 0.0
     return float(prices[-1]["close"])
 
+
 def display_market_summary(asset, prices, show_currency=True):
     first_close = get_first_close(prices)
     last_close = get_last_close(prices)
@@ -46,6 +47,7 @@ def display_market_summary(asset, prices, show_currency=True):
     print(f"Observations : {len(prices)}")
     print(f"First close  : {first_close:.2f}{currency_suffix}")
     print(f"Last close   : {last_close:.2f}{currency_suffix}")
+
 
 def main():
     instruments = load_instruments()
@@ -74,5 +76,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
